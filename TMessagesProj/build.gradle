@@ -202,6 +202,10 @@ android {
         externalNativeBuild {
             cmake {
                 version '3.22.1'
+                def abiFilter = System.getenv('NDK_ABI_FILTER') ?: ''
+                if (!abiFilter.isBlank()) {
+                    abiFilters abiFilter
+                }
                 arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
                 System.getenv('PATH').split(File.pathSeparator).any { path ->
                     var file = Paths.get("${path}${File.separator}ccache${if (isWindows) ".exe" else ""}").toFile()
